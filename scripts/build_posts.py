@@ -78,4 +78,4 @@ OUT.write_text(
     encoding='utf-8'
 )
 
-    })
+print(f'Generated {len(posts)} posts')

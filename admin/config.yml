@@ -1,0 +1,26 @@
+backend:
+  name: github
+  repo: SEU_USUARIO/vida-por-dentro
+  branch: main
+  base_url: https://SEU-DOMINIO-OAUTH.example.com
+  auth_endpoint: /auth
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "posts"
+    label: "Textos"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Data", name: "date", widget: "datetime", format: "YYYY-MM-DD"}
+      - {label: "Categoria", name: "category", widget: "select", options: ["Paternidade", "Vida mental", "Cotidiano", "Relacionamentos", "Trabalho"]}
+      - {label: "Resumo", name: "excerpt", widget: "text"}
+      - {label: "Imagem de capa", name: "cover", widget: "image", required: false}
+      - {label: "Publicado", name: "published", widget: "boolean", default: true}
+      - {label: "Texto", name: "body", widget: "markdown"}

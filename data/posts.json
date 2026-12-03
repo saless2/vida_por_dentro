@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "slug": "teste-post",
+      "title": "teste post",
+      "date": "2026-12-03T09:04:00.000-03:00",
+      "category": "Cotidiano",
+      "excerpt": "teste post",
+      "image": "https://conceito.de/wp-content/uploads/2023/05/traffic-light-2157162_1280.jpg",
+      "published": true,
+      "content": "<p>teste de publicação</p>\n<p>teste</p>\n<p>teste</p>"
+    },
+    {
       "slug": "o-cansaco-de-tentar-dar-conta-de-tudo",
       "title": "O cansaço de tentar dar conta de tudo",
       "date": "2026-12-01",

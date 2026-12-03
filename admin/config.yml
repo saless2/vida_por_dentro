@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: SEU_USUARIO/vida-por-dentro
+  repo: saless2/vida_por_dentro
   branch: main
   base_url: https://SEU-DOMINIO-OAUTH.example.com
   auth_endpoint: /auth

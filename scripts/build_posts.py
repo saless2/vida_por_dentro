@@ -50,7 +50,8 @@ def inline(s):
 posts=[]
 for path in sorted(SRC.glob('*.md')):
     meta, body = parse_frontmatter(path.read_text(encoding='utf-8'))
-    if meta.get('published') is False:
+    if meta.get('published') is not True:
+    continue
         continue
     slug=path.stem
     posts.append({

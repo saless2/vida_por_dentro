@@ -22,11 +22,6 @@
   </header>
   <main id="articleRoot"></main>
   <footer><div class="footer-brand">vida<span>por</span>dentro</div><p>Escrito devagar. Publicado quando fizer sentido.</p><p>© <span id="year"></span></p></footer>
-  <script>
-    const slug=new URLSearchParams(location.search).get('slug');
-    const root=document.querySelector('#articleRoot');
-    const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-    (async()=>{try{const r=await fetch('/data/posts.json');const d=await r.json();const p=(d.posts||[]).find(x=>x.slug===slug);if(!p)throw new Error();document.title=p.title+' — Vida por Dentro';root.innerHTML=`<article class="article"><a class="back" href="/">← Voltar aos textos</a><div class="meta">${esc(p.category)} · ${new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(p.date))}</div><h1>${esc(p.title)}</h1><p class="excerpt">${esc(p.excerpt)}</p>${p.image?`<img class="article-cover" src="${esc(p.image)}" alt="">`:''}<div class="article-body">${p.content}</div></article>`}catch(e){root.innerHTML='<div class="article-error">Texto não encontrado.<br><a href="/">Voltar para o início</a></div>'}})();document.querySelector('#year').textContent=new Date().getFullYear();
-  </script>
+  <script src="js/post.js"></script>
 </body>
 </html>

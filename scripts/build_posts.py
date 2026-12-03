@@ -47,22 +47,36 @@ def inline(s):
     s=re.sub(r'`(.+?)`', r'<code>\1</code>', s)
     return s
 
-posts=[]
+posts = []
+
 for path in sorted(SRC.glob('*.md')):
-    meta, body = parse_frontmatter(path.read_text(encoding='utf-8'))
+    meta, body = parse_frontmatter(
+        path.read_text(encoding='utf-8')
+    )
+
+    # Inclui somente artigos publicados
     if meta.get('published') is not True:
-    continue
         continue
-    slug=path.stem
+
+    slug = path.stem
+
     posts.append({
         'slug': slug,
         'title': meta.get('title', slug.replace('-', ' ').title()),
-        'date': str(meta.get('date','')),
-        'category': meta.get('category','Texto'),
-        'excerpt': meta.get('excerpt',''),
-        'image': meta.get('cover',''),
+        'date': str(meta.get('date', '')),
+        'category': meta.get('category', 'Texto'),
+        'excerpt': meta.get('excerpt', ''),
+        'image': meta.get('cover', ''),
+        'published': True,
         'content': md_to_html(body),
     })
-posts.sort(key=lambda p:p['date'], reverse=True)
-OUT.write_text(json.dumps({'posts':posts}, ensure_ascii=False, indent=2), encoding='utf-8')
+
+posts.sort(key=lambda p: p['date'], reverse=True)
+
+OUT.write_text(
+    json.dumps({'posts': posts}, ensure_ascii=False, indent=2),
+    encoding='utf-8'
+)
+
 print(f'Generated {len(posts)} posts')
+    })

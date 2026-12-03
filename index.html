@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vida por Dentro — reflexões sobre paternidade, mente, rotina e o que acontece entre uma coisa e outra." />
+  <title>Vida por Dentro — Paternidade & Vida Mental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Vida por Dentro">vida<span>por</span>dentro</a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#textos">Textos</a>
+      <a href="#arquivo">Arquivo</a>
+    </nav>
+    <button class="menu" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">paternidade · mente · cotidiano</p>
+        <h1>Algumas coisas a gente só entende <em>vivendo.</em></h1>
+        <p class="lede">Um espaço para escrever sobre ser pai, tentar estar inteiro, errar no caminho e perceber pequenas coisas que normalmente passam despercebidas.</p>
+        <a class="button" href="#textos">Ler os textos <span>↓</span></a>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="hill hill-a"></div>
+        <div class="hill hill-b"></div>
+        <div class="window">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p>um lugar<br>para respirar</p>
+      </div>
+    </section>
+
+    <section class="quote" id="sobre">
+      <span class="quote-mark">“</span>
+      <blockquote>Não é sobre ter respostas. É sobre prestar atenção enquanto a vida acontece.</blockquote>
+      <p>— uma tentativa de registrar o que costuma ficar só na cabeça</p>
+    </section>
+
+    <section class="posts" id="textos">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">textos recentes</p>
+          <h2>Por onde tenho pensado</h2>
+        </div>
+        <span class="post-count" id="postCount">carregando…</span>
+      </div>
+      <div class="post-grid" id="postGrid"></div>
+      <div id="emptyState" class="empty hidden">Ainda não há textos publicados.</div>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">sem barulho</p>
+        <h2>Uma carta de vez em quando.</h2>
+        <p>Textos novos, pensamentos soltos e pequenas observações. Sem spam e sem fórmula.</p>
+      </div>
+      <form id="newsletterForm">
+        <label class="sr-only" for="email">Seu e-mail</label>
+        <input id="email" type="email" placeholder="seu@email.com" required />
+        <button type="submit">Quero receber</button>
+      </form>
+    </section>
+
+    <section class="archive" id="arquivo">
+      <div class="section-head compact"><div><p class="eyebrow">arquivo</p><h2>Temas</h2></div></div>
+      <div class="tags" id="tags"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">vida<span>por</span>dentro</div>
+    <p>Escrito devagar. Publicado quando fizer sentido.</p>
+    <p>© <span id="year"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vida por Dentro — reflexões sobre paternidade, mente e cotidiano." />
+  <title>Vida por Dentro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .article{max-width:820px;margin:0 auto;padding:80px 34px 110px}.article .back{color:var(--brown2);text-decoration:none;font-size:.8rem}.article .meta{margin-top:60px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}.article h1{font-family:'Libre Baskerville',serif;color:var(--brown);font-weight:400;font-size:clamp(2.4rem,6vw,5rem);line-height:1.08;letter-spacing:-.05em;margin:16px 0}.article .excerpt{font-size:1.15rem;color:#75655a;max-width:700px;margin:25px 0 50px}.article-cover{width:100%;max-height:500px;object-fit:cover;border-radius:28px;margin:10px 0 55px}.article-body{font-family:'Libre Baskerville',serif;font-size:1.08rem;line-height:1.95;color:#43372f}.article-body p{margin:0 0 1.5em}.article-body h2{color:var(--brown);font-size:1.7rem;margin:2em 0 .8em}.article-body h3{color:var(--brown);font-size:1.35rem;margin:2em 0 .7em}.article-body strong{color:var(--brown)}.article-body code{font-family:monospace;background:#eee5da;padding:2px 5px;border-radius:5px}.article-error{text-align:center;padding:120px 20px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <header class="site-header">
+    <a class="brand" href="/">vida<span>por</span>dentro</a>
+    <nav><a href="/#sobre">Sobre</a><a href="/">Textos</a><a href="/#arquivo">Arquivo</a></nav>
+    <button class="menu" aria-label="Abrir menu">☰</button>
+  </header>
+  <main id="articleRoot"></main>
+  <footer><div class="footer-brand">vida<span>por</span>dentro</div><p>Escrito devagar. Publicado quando fizer sentido.</p><p>© <span id="year"></span></p></footer>
+  <script>
+    const slug=new URLSearchParams(location.search).get('slug');
+    const root=document.querySelector('#articleRoot');
+    const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    (async()=>{try{const r=await fetch('/data/posts.json');const d=await r.json();const p=(d.posts||[]).find(x=>x.slug===slug);if(!p)throw new Error();document.title=p.title+' — Vida por Dentro';root.innerHTML=`<article class="article"><a class="back" href="/">← Voltar aos textos</a><div class="meta">${esc(p.category)} · ${new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(p.date))}</div><h1>${esc(p.title)}</h1><p class="excerpt">${esc(p.excerpt)}</p>${p.image?`<img class="article-cover" src="${esc(p.image)}" alt="">`:''}<div class="article-body">${p.content}</div></article>`}catch(e){root.innerHTML='<div class="article-error">Texto não encontrado.<br><a href="/">Voltar para o início</a></div>'}})();document.querySelector('#year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

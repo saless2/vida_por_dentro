@@ -1,6 +1,6 @@
 backend:
-  name: github
-  repo: saless2/vida_por_dentro
+  name: turbo-github
+  turbo_site_id: faf404cd-473d-4b9d-8e97-9dbbf1688fe8
   branch: main
 
 media_folder: "images/uploads"

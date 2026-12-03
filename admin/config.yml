@@ -18,5 +18,5 @@ collections:
       - { label: "Categoria", name: "category", widget: "select", options: ["Paternidade", "Vida mental", "Cotidiano"] }
       - { label: "Resumo", name: "excerpt", widget: "text" }
       - { label: "Imagem de capa", name: "cover", widget: "image", required: false }
-      - { label: "Publicado", name: "published", widget: "boolean", default: true }
+      - { label: "Publicado", name: "published", widget: "boolean", default: false }
       - { label: "Texto", name: "body", widget: "markdown" }
